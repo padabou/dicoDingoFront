@@ -4,14 +4,16 @@
 FROM node:24-alpine AS deps
 RUN apk add --no-cache libc6-compat
 
-# Installer pnpm globalement
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Installer pnpm (même version que package.json packageManager)
+RUN corepack enable && corepack prepare pnpm@12.18.0 --activate
 
 WORKDIR /app
 
 # Copier UNIQUEMENT les fichiers de dépendances
+# pnpm-workspace.yaml required: pnpm 12+ stores overrides here (lockfile checks them)
 COPY package.json ./
 COPY pnpm-lock.yaml ./
+COPY pnpm-workspace.yaml ./
 
 # Le bon flag officiel pour pnpm récent afin d'autoriser les scripts de build
 ENV PNPM_FLAGS="--dangerously-allow-all-builds"
@@ -24,8 +26,8 @@ RUN pnpm install --frozen-lockfile --prod $PNPM_FLAGS
 # ============================================
 FROM node:24-alpine AS builder
 
-# Installer pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Installer pnpm (même version que package.json packageManager)
+RUN corepack enable && corepack prepare pnpm@12.18.0 --activate
 
 WORKDIR /app
 
@@ -50,7 +52,7 @@ RUN pnpm run build
 FROM node:24-alpine AS runner
 
 # Installer pnpm (nécessaire si tu utilises pnpm dans CMD)
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@12.18.0 --activate
 
 WORKDIR /app
 
