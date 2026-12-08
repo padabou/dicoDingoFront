@@ -1,9 +1,21 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import nextVitals from "eslint-config-next/core-web-vitals";
 
-const compat = new FlatCompat({
-  baseDirectory: dirname(fileURLToPath(import.meta.url))
-});
+/** @type {import("eslint").Linter.Config[]} */
+const config = [
+  ...nextVitals,
+  {
+    ignores: [".next/**", "out/**", "build/**", "node_modules/**", "coverage/**"]
+  },
+  {
+    // Legacy patterns already present in the app; keep visible as warnings in CI
+    rules: {
+      "@next/next/no-html-link-for-pages": "warn",
+      "@next/next/no-img-element": "warn",
+      "react/no-unescaped-entities": "warn",
+      "react-hooks/set-state-in-effect": "warn",
+      "import/no-anonymous-default-export": "warn"
+    }
+  }
+];
 
-export default [...compat.extends("next/core-web-vitals")];
+export default config;

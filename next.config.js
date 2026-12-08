@@ -1,12 +1,14 @@
-import { withSentryConfig } from "@sentry/nextjs";
+import { createRequire } from "module";
+
+// @sentry/nextjs/config is CJS-only; named ESM import breaks under Node ("type": "module")
+const require = createRequire(import.meta.url);
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  experimental: {
-      outputFileTracingIncludes: {
-          '/*': ['./node_modules/@swc/helpers/**/*'],
-      },
+  outputFileTracingIncludes: {
+    "/*": ["./node_modules/@swc/helpers/**/*"]
   },
   poweredByHeader: false,
   productionBrowserSourceMaps: true,
@@ -35,19 +37,19 @@ const nextConfig = {
     ignoreBuildErrors: process.env.VERCEL_ENV === "production",
   },
 
-
   env: {
     BASE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
 };
 
-export default withSentryConfig(
-    nextConfig,
-    {
-      org: "dicodingo",
-      project: "equidico-frontend",
-      silent: !process.env.CI,
-      widenClientFileUpload: true,
-      // No tunnelRoute: avoids Sentry middleware-skip gap (GHSA-mchm-gjx6-7h55)
-    }
-);
+export default withSentryConfig(nextConfig, {
+  org: "dicodingo",
+  project: "equidico-frontend",
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  // Skip upload when no auth token is configured (Docker/CI/local)
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+  },
+  // No tunnelRoute: avoids Sentry middleware-skip gap (GHSA-mchm-gjx6-7h55)
+});

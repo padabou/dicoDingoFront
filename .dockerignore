@@ -38,11 +38,11 @@ coverage
 .github
 .gitlab-ci.yml
 
-# Docker
-Dockerfile
+# Docker (keep Dockerfile in context for some builders; ignore alternate)
 Dockerfile2
 .dockerignore
 docker-compose.yml
+
 
 # Documentation
 README.md
