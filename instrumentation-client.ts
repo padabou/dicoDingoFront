@@ -4,22 +4,23 @@
 
 import * as Sentry from "@sentry/nextjs";
 
+const enableReplay = process.env.NEXT_PUBLIC_SENTRY_REPLAY === "true";
+const isProd = process.env.NODE_ENV === "production";
+
 Sentry.init({
   dsn: "https://b3a49e7786bdd928457eafa90db11e00@o4510399373180928.ingest.de.sentry.io/4510510807842896",
 
-  // Add optional integrations for additional features
-  integrations: [Sentry.replayIntegration()],
+  // Replay is expensive on mobile main thread; opt-in via env only
+  integrations: enableReplay ? [Sentry.replayIntegration()] : [],
 
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 1,
+  tracesSampleRate: isProd ? 0.05 : 1,
 
-  // Define how likely Replay events are sampled.
-  // This sets the sample rate to be 10%. You may want this to be 100% while
-  // in development and sample at a lower rate in production
-  replaysSessionSampleRate: 0.1,
-
-  // Define how likely Replay events are sampled when an error occurs.
-  replaysOnErrorSampleRate: 1.0,
+  ...(enableReplay
+    ? {
+        replaysSessionSampleRate: 0.1,
+        replaysOnErrorSampleRate: 1.0
+      }
+    : {})
 });
 
 export const onRouterTransitionStart =

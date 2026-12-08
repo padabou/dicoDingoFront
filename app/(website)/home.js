@@ -31,7 +31,10 @@ export default function Post({ data }) {
                 </div>
             </section>
 
-            <AdBanner slot={AD_SLOTS.banner} format="horizontal" className="mb-10 md:mb-12" />
+            {/* Desktop/tablet only: keep post-hero banner off mobile above-the-fold */}
+            <div className="mb-10 hidden md:block md:mb-12">
+              <AdBanner slot={AD_SLOTS.banner} format="horizontal" />
+            </div>
 
             {data && (
                 <>
@@ -61,6 +64,7 @@ export default function Post({ data }) {
                                     ))}
                                 </div>
                             </section>
+                            {/* Mobile-first mid-page unit (below fold after categories + latest) */}
                             <AdBanner slot={AD_SLOTS.banner} format="horizontal" className="lg:hidden" />
                             <section>
                                 <h2 className="text-custom-blue text-2xl font-extrabold dark:text-white border-b">

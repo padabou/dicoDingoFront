@@ -1,8 +1,7 @@
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import Searchbar from "@/components/searchbar";
-import AdSenseScript from "@/components/AdSenseScript";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import DeferredGoogleAnalytics from "@/components/DeferredGoogleAnalytics";
 import { getAllTypes } from "@/lib/type/client";
 
 async function sharedMetaData() {
@@ -66,8 +65,9 @@ export default async function Layout({ children, params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
       />
-      {googleAnalyticsId ? <GoogleAnalytics gaId={googleAnalyticsId}/> : null}
-      <AdSenseScript />
+      {googleAnalyticsId ? (
+        <DeferredGoogleAnalytics gaId={googleAnalyticsId} />
+      ) : null}
       <Navbar types={types} />
       <Searchbar />
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cx } from "@/utils/all";
 import { IN_FEED_LAYOUT_KEY, isAdSlotConfigured } from "@/lib/adsense";
+import { ensureAdSenseLoaded } from "@/lib/adsenseLoader";
 
 const FORMAT_STYLES = {
   horizontal: "min-h-[90px] w-full max-w-[728px]",
@@ -36,9 +37,11 @@ export default function AdBanner({
     const el = insRef.current;
     if (!el) return;
 
-    const pushAd = () => {
+    const pushAd = async () => {
       if (pushedRef.current) return;
       try {
+        await ensureAdSenseLoaded();
+        if (pushedRef.current) return;
         (window.adsbygoogle = window.adsbygoogle || []).push({});
         pushedRef.current = true;
       } catch (error) {
@@ -58,7 +61,7 @@ export default function AdBanner({
           observer.disconnect();
         }
       },
-      { rootMargin: "200px 0px", threshold: 0.01 }
+      { rootMargin: "300px 0px", threshold: 0.01 }
     );
 
     observer.observe(el);
