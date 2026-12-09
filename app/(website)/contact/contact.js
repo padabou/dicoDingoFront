@@ -72,7 +72,7 @@ export default function Contact() {
       <div className="my-10 grid md:grid-cols-2">
         <div className="my-10 px-10">
           <h2 className="text-2xl font-semibold dark:text-white">
-            Contact equi dico
+            Contacter l'équipe Equidico
           </h2>
           <p className="mt-5">
             Une question ? Un besoin ? Un message ? Ecrivez nous, on

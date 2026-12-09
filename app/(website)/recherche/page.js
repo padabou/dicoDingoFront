@@ -22,3 +22,6 @@ export default async function searchResultPage({searchParams}) {
           : [];
   return <SearchPage articles={articles} search={search}/>;
 }
+
+/** Short ISR for search results (queries vary; keep Data Cache light). */
+export const revalidate = 300;
