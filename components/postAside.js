@@ -23,10 +23,10 @@ export default function PostAside({
         <img src={imageSrc} alt={post?.pictureAlt}
              className="w-20 h-16 object-cover rounded"/>
           <div>
-            <p className="text-sm font-semibold text-custom-blue leading-tight hover:text-custom-red">
+            <p className="text-sm font-semibold text-custom-blue leading-tight hover:text-custom-grey">
               <a href={articleHref}>{post?.title}</a>
             </p>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-700">
               <time
                 className="text-sm"
                 dateTime={post?.publishedAt || post?.createdAt}>

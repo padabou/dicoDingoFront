@@ -62,7 +62,7 @@ export default function Category({ type, category }) {
           </a>
           <a
               href="/"
-              className="relative inline-flex items-center gap-1 rounded-md border border-transparent px-3 py-2 text-sm font-medium text-gray-500 hover:text-custom-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue dark:text-gray-400">
+              className="relative inline-flex items-center gap-1 rounded-md border border-transparent px-3 py-2 text-sm font-medium text-gray-600 hover:text-custom-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue dark:text-gray-400">
             <span>Accueil</span>
           </a>
         </div>

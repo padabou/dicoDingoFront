@@ -83,7 +83,7 @@ export default function AdBanner({
       )}
     >
       {label && (
-        <span className="mb-1 text-xs uppercase tracking-wide text-gray-500">
+        <span className="mb-1 text-xs uppercase tracking-wide text-gray-700">
           Publicité
         </span>
       )}

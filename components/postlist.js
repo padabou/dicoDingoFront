@@ -53,7 +53,7 @@ export default function PostList({
           <div className={cx("p-5")}>
             <h3 className={cx("text-xl font-semibold  mb-2")}>
                 <a href={articleHref}
-                    className={`text-custom-red hover:text-custom-sauge-green from-green-200 to-green-100 bg-size-[0px_10px] bg-bottom-left
+                    className={`text-custom-blue hover:text-custom-grey from-green-200 to-green-100 bg-size-[0px_10px] bg-bottom-left
                     bg-no-repeat
                     transition-[background-size]
                     duration-500
@@ -74,14 +74,14 @@ export default function PostList({
                 {!isCategory && (
                   <p>
                       <a href={articleHref}
-                        className="bg-custom-blue text-white px-6 py-2 rounded-full font-semibold hover:bg-custom-sauge-green transition-all duration-500 hover:scale-105
+                        className="bg-custom-blue text-white px-6 py-2 rounded-full font-semibold hover:bg-custom-blue/90 transition-all duration-500 hover:scale-105
                                     block w-full text-center">
                                 Voir plus !
                     </a>
                   </p>
               )}
             {(article?.publishedAt || article.createdAt) &&
-                <div className={cx("flex items-center justify-between mt-4 text-gray-500 dark:text-gray-400")}>
+                <div className={cx("flex items-center justify-between mt-4 text-gray-600 dark:text-gray-400")}>
                   <time
                       className="truncate text-sm"
                       dateTime={article?.publishedAt || article.createdAt}>
@@ -137,7 +137,7 @@ export default function PostList({
                   <p>
                     <a href={articleHref}>
                       <span
-                          className="text-custom-red hover:text-custom-sauge-green bg-gradient-to-r from-green-200 to-green-100 bg-[length:0px_10px] bg-left-bottom
+                          className="text-custom-blue hover:text-custom-grey bg-gradient-to-r from-green-200 to-green-100 bg-[length:0px_10px] bg-left-bottom
                             bg-no-repeat
                             transition-[background-size]
                             duration-500
@@ -172,7 +172,7 @@ export default function PostList({
                   )}>
                 <a href={articleHref}>
                 <span
-                    className="text-custom-red hover:text-custom-sauge-green bg-gradient-to-r from-green-200 to-green-100 bg-[length:0px_10px] bg-left-bottom
+                    className="text-custom-blue hover:text-custom-grey bg-gradient-to-r from-green-200 to-green-100 bg-[length:0px_10px] bg-left-bottom
                     bg-no-repeat
                     transition-[background-size]
                     duration-500
@@ -186,7 +186,7 @@ export default function PostList({
 
               <div className="hidden">
                 {article.excerpt && (
-                    <p className="mt-2 line-clamp-3 text-sm text-gray-500 dark:text-gray-400">
+                    <p className="mt-2 line-clamp-3 text-sm text-gray-600 dark:text-gray-400">
                       <a
                           href={articleHref}>
                         {article.excerpt}
@@ -194,7 +194,7 @@ export default function PostList({
                     </p>
                 )}
               </div>
-              <div className="mt-3 flex items-center space-x-3 text-gray-500 dark:text-gray-400">
+              <div className="mt-3 flex items-center space-x-3 text-gray-600 dark:text-gray-400">
                 {article?.author &&
                       <div className="flex items-center gap-3">
                         <div className="relative h-5 w-5 flex-shrink-0">

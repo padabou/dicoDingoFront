@@ -66,7 +66,7 @@ export default function Navbar({ types }) {
                               ) : (
                                   <a
                                       href={item.href}
-                                      className="px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-red dark:text-gray-400"
+                                      className="px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-grey dark:text-gray-400"
                                       target={item.external ? "_blank" : undefined}
                                       rel={item.external ? "noopener" : undefined}>
                                     {item.label}
@@ -84,7 +84,7 @@ export default function Navbar({ types }) {
                               ) : (
                                   <a
                                       href={item.href}
-                                      className="px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-red dark:text-gray-400"
+                                      className="px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-grey dark:text-gray-400"
                                       target={item.external ? "_blank" : undefined}
                                       rel={item.external ? "noopener" : undefined}>
                                     <span>{item.label}</span>
@@ -107,7 +107,7 @@ export default function Navbar({ types }) {
                               ) : (
                                   <a
                                       href={item.href}
-                                      className="w-full px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-red dark:text-gray-400"
+                                      className="w-full px-5 py-2 text-sm font-medium text-custom-blue hover:text-custom-grey dark:text-gray-400"
                                       target={item.external ? "_blank" : undefined}
                                       rel={item.external ? "noopener" : undefined}>
                                     {item.label}
@@ -137,7 +137,7 @@ const DropdownMenu = ({menu, items, mobile}) => {
                   className={cx(
                       "flex items-center gap-x-1 rounded-md px-5 py-2 text-sm font-medium  outline-none transition-all focus:outline-none focus-visible:text-indigo-500 focus-visible:ring-1 dark:focus-visible:bg-gray-800",
                       open
-                          ? "text-blue-500 hover:text-custom-red"
+                          ? "text-blue-500 hover:text-custom-grey"
                           : " text-custom-blue dark:text-gray-400 ",
                       mobile ? "w-full px-4 py-2 " : "px-4 py-2"
                   )}>
@@ -167,7 +167,7 @@ const DropdownMenu = ({menu, items, mobile}) => {
                           "flex items-center space-x-2 px-5 py-2 text-sm lg:space-x-4",
                           active
                             ? "text-blue-500"
-                            : "text-custom-red hover:text-custom-blue focus:text-blue-500 dark:text-gray-300"
+                            : "text-custom-blue hover:underline focus:text-blue-500 dark:text-gray-300"
                         )}>
                         <span>{item.title}</span>
                       </a>

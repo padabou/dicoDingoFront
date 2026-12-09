@@ -6,12 +6,12 @@ export default function Footer({ types, copyright }) {
 
   return (
       <>
-         <footer className="bg-custom-sauge-green mt-12 pt-10 pb-6">
+         <footer className="bg-custom-blue mt-12 pt-10 pb-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
 
             <div className="grid grid-cols-1 gap-8 border-b border-white/30 pb-8 mb-6 sm:grid-cols-2 md:grid-cols-3">
               <div>
-                <h4 className="font-bold text-lg mb-3 text-custom-clear-blue">Explorer</h4>
+                <h4 className="font-bold text-lg mb-3 text-white">Explorer</h4>
                 <ul className="space-y-2 text-sm text-white list-none">
                   {exploreLinks.map((link) => (
                     <li key={link.path}>
@@ -26,7 +26,7 @@ export default function Footer({ types, copyright }) {
                 </ul>
               </div>
               <div>
-                <h4 className="font-bold text-lg mb-3 text-custom-clear-blue">Liens utiles</h4>
+                <h4 className="font-bold text-lg mb-3 text-white">Liens utiles</h4>
                 <ul className="space-y-2 text-sm text-white list-none">
                   <li><a href={`/contact`} className="font-medium text-white underline-offset-2 hover:underline hover:text-custom-broken-white">Contact</a></li>
                   <li><a href={`/contribution`} className="font-medium text-white underline-offset-2 hover:underline hover:text-custom-broken-white">Contribuer</a></li>
@@ -34,7 +34,7 @@ export default function Footer({ types, copyright }) {
                 </ul>
               </div>
               <div>
-                <h4 className="font-bold text-lg mb-3 text-custom-clear-blue">Mentions Légales</h4>
+                <h4 className="font-bold text-lg mb-3 text-white">Mentions Légales</h4>
                 <ul className="space-y-2 text-sm text-white list-none">
                   <li><a href={`/mentions-legales`} className="font-medium text-white underline-offset-2 hover:underline hover:text-custom-broken-white">CGU</a></li>
                   <li><a href={`/politique-de-confidentialite`} className="font-medium text-white underline-offset-2 hover:underline hover:text-custom-broken-white">Politique de Confidentialité</a></li>
@@ -63,7 +63,7 @@ export default function Footer({ types, copyright }) {
 
               </div>
               <div className="text-xl font-bold flex items-center">
-                <span className="text-2xl mr-1 text-custom-red">🐴</span> ÉQUIDICO
+                <span className="text-2xl mr-1 text-white">🐴</span> ÉQUIDICO
               </div>
             </div>
 

@@ -61,7 +61,7 @@ export default function Post(props) {
           <h1 className="text-brand-primary mt-2 text-center text-3xl font-semibold tracking-tight text-custom-blue dark:text-white lg:text-4xl lg:leading-snug">
             {post.h1Title}
           </h1>
-          <div className="mt-3 flex justify-center space-x-3 text-gray-500 ">
+          <div className="mt-3 flex justify-center space-x-3 text-gray-600 ">
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 flex-shrink-0">
                 {authorImageSrc && post.author && (
@@ -77,7 +77,7 @@ export default function Post(props) {
               <div>
                 <div className="flex items-center space-x-2 text-sm">
                   <time
-                    className="text-gray-500 dark:text-gray-400"
+                    className="text-gray-600 dark:text-gray-400"
                     dateTime={post?.publishedAt || post.createdAt}>
                     {format(
                       parseISO(post?.publishedAt || post.createdAt),
@@ -125,7 +125,7 @@ export default function Post(props) {
                ) => (
                     <React.Fragment key={title}>
                     <div>
-                      {title && <h2 id={anchor} className="text-custom-red">{title}</h2>}
+                      {title && <h2 id={anchor} className="text-custom-blue">{title}</h2>}
                       <div
                           key={`text${title}`}
                       >
@@ -153,7 +153,7 @@ export default function Post(props) {
                              subContent
                            }) => (
                               <div key={title}>
-                                {title && <h3 id={anchor} className="text-custom-sauge-green">{title}</h3>}
+                                {title && <h3 id={anchor} className="text-custom-blue">{title}</h3>}
                                 <div
                                     key={`text${title}`}
                                 >
@@ -219,7 +219,7 @@ export default function Post(props) {
 
               {post?.conclusion && (
                   <div>
-                    <h2 className="text-custom-sauge-green">
+                    <h2 className="text-custom-blue">
                       Conclusion
                     </h2>
                     <p>
