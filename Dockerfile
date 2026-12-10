@@ -1,7 +1,7 @@
 # ============================================
 # Stage 1: Dependencies
 # ============================================
-FROM node:24-alpine AS deps
+FROM node:25-alpine AS deps
 RUN apk add --no-cache libc6-compat
 
 # Installer pnpm (même version que package.json packageManager)
@@ -24,7 +24,7 @@ RUN pnpm install --frozen-lockfile --prod $PNPM_FLAGS
 # ============================================
 # Stage 2: Builder
 # ============================================
-FROM node:24-alpine AS builder
+FROM node:25-alpine AS builder
 
 # Installer pnpm (même version que package.json packageManager)
 RUN corepack enable && corepack prepare pnpm@12.18.0 --activate
@@ -49,7 +49,7 @@ RUN pnpm run build
 # ============================================
 # Stage 3: Runner (Production)
 # ============================================
-FROM node:24-alpine AS runner
+FROM node:25-alpine AS runner
 
 # Installer pnpm (nécessaire si tu utilises pnpm dans CMD)
 RUN corepack enable && corepack prepare pnpm@12.18.0 --activate
