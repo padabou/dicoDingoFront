@@ -1,11 +1,7 @@
 "use client";
 
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export function Providers({ children }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="light">
-      {children}
-    </ThemeProvider>
-  );
+  return <ThemeProvider defaultTheme="light">{children}</ThemeProvider>;
 }

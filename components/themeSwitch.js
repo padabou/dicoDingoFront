@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { SunIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 

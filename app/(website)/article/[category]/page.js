@@ -52,7 +52,9 @@ export default async function CategoryIndex({ params, searchParams }) {
       {/* Add JSON-LD to your page */}
       <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+          }}
       />
         <Breadcrumb />
 

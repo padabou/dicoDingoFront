@@ -57,21 +57,21 @@ export default function SocialShare({ url, title, className = "" }) {
 
   return (
     <div
-      className={`flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-4 ${className}`}
+      className={`flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3 ${className}`}
     >
       <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
         Partager cette fiche
       </p>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <a
           href={facebookHref}
           onClick={handleShare(facebookHref)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Partager sur Facebook"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-gray-200 transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue dark:bg-gray-900 dark:ring-gray-700"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white ring-1 ring-gray-200 hover:ring-custom-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue motion-safe:transition motion-safe:hover:scale-105 dark:bg-gray-900 dark:ring-gray-700"
         >
-          <FacebookIcon className="h-5 w-5" />
+          <FacebookIcon className="h-4 w-4" />
         </a>
         <a
           href={xHref}
@@ -79,9 +79,9 @@ export default function SocialShare({ url, title, className = "" }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Partager sur X"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-gray-200 transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue dark:bg-gray-900 dark:ring-gray-700"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white ring-1 ring-gray-200 hover:ring-custom-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue motion-safe:transition motion-safe:hover:scale-105 dark:bg-gray-900 dark:ring-gray-700"
         >
-          <XIcon className="h-4 w-4 text-black dark:text-white" />
+          <XIcon className="h-3.5 w-3.5 text-black dark:text-white" />
         </a>
       </div>
     </div>

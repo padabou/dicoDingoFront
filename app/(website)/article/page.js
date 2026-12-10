@@ -40,7 +40,9 @@ export default async function Categories({ params }) {
         {/* Add JSON-LD to your page */}
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+            }}
         />
         <Breadcrumb />
           <TypesPage types={types}/>

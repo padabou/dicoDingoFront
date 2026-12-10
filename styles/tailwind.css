@@ -97,4 +97,90 @@
     }
 }
 
+/*
+ * Article reading column - Lot 1 (Wikipédia luxe / édition)
+ * Scoped so global h2/h3 dashboard sizes do not fight long-form reading.
+ */
+@layer components {
+    .article-body {
+        @apply w-full max-w-none font-serif text-lg leading-7 text-custom-grey;
+    }
+
+    .article-body a {
+        @apply text-custom-blue underline-offset-2 hover:underline;
+    }
+
+    .article-body h2 {
+        @apply mt-12 mb-4 scroll-mt-24 font-sans text-2xl font-semibold tracking-tight text-custom-blue lg:text-[1.75rem];
+    }
+
+    .article-body h3 {
+        @apply mt-8 mb-3 scroll-mt-24 font-sans text-xl font-semibold tracking-tight text-custom-blue;
+    }
+
+    .article-body h4 {
+        @apply mt-6 mb-2 scroll-mt-24 font-sans text-lg font-semibold tracking-tight text-custom-grey;
+    }
+
+    .article-body p {
+        @apply my-4 leading-7;
+    }
+
+    .article-body img,
+    .article-figure img {
+        @apply my-0 h-auto w-full rounded-lg;
+    }
+
+    .article-figure {
+        @apply my-8;
+    }
+
+    .article-figure figcaption {
+        @apply mt-2 font-sans text-sm leading-snug text-gray-600 dark:text-gray-400;
+    }
+
+    .article-intro {
+        @apply my-6 text-left font-serif text-xl leading-8 text-custom-grey;
+    }
+
+    .article-intro p {
+        @apply my-0;
+    }
+
+    .article-ad {
+        @apply my-12;
+    }
+
+    /*
+     * CMS callout contract (Lot 3):
+     * <aside class="retenir">…</aside>
+     * <div class="retenir">…</div>
+     * <div class="a-retenir">…</div>
+     * Optional title: <p class="retenir-title">À retenir</p>
+     * Plain <blockquote> inside article-body also gets the callout look.
+     */
+    .article-body .retenir,
+    .article-body .a-retenir,
+    .article-body blockquote {
+        @apply my-8 rounded-lg border border-custom-clear-blue border-l-4 border-l-custom-blue bg-custom-clear-blue/50 px-5 py-4 font-sans text-base leading-7 text-custom-grey not-italic;
+    }
+
+    .article-body .retenir-title,
+    .article-body .a-retenir-title {
+        @apply mb-2 font-sans text-sm font-semibold uppercase tracking-wide text-custom-blue;
+    }
+
+    .article-body .retenir p,
+    .article-body .a-retenir p,
+    .article-body blockquote p {
+        @apply my-2 last:mb-0 first:mt-0;
+    }
+
+    .article-body .retenir ul,
+    .article-body .a-retenir ul,
+    .article-body blockquote ul {
+        @apply my-2;
+    }
+}
+
 /* Dark mode - Tailwind v4 le gère automatiquement avec la classe .dark */

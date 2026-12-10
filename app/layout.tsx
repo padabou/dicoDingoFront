@@ -30,7 +30,7 @@ export default function RootLayout({
               "bg-white text-gray-800 dark:bg-black dark:text-gray-300"
           )}
       >
-      <body className="antialiased">
+      <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>
