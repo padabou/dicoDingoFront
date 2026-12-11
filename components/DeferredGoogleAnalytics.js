@@ -14,10 +14,14 @@ function pagePathFrom(pathname) {
 /**
  * Loads gtag after idle or first user interaction so it does not compete with hydration.
  * Sends a page_view on soft navigations (App Router layout stays mounted).
+ *
+ * Stub must be defined before the googletagmanager script, and must never overwrite
+ * the real `window.gtag` after that script loads (otherwise hits stay in dataLayer only).
  */
 export default function DeferredGoogleAnalytics({ gaId }) {
   const pathname = usePathname();
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [gtagReady, setGtagReady] = useState(false);
 
   useEffect(() => {
     if (!gaId || shouldLoad) return;
@@ -64,32 +68,11 @@ export default function DeferredGoogleAnalytics({ gaId }) {
   }, [gaId, shouldLoad]);
 
   useEffect(() => {
-    if (!gaId || !shouldLoad || !pathname) return;
+    if (!gaId || !shouldLoad || !gtagReady || !pathname) return;
+    if (typeof window.gtag !== "function") return;
 
-    const path = pagePathFrom(pathname);
-
-    const sendPageView = () => {
-      if (typeof window.gtag !== "function") return false;
-      window.gtag("config", gaId, { page_path: path });
-      return true;
-    };
-
-    if (sendPageView()) return undefined;
-
-    const intervalId = window.setInterval(() => {
-      if (sendPageView()) {
-        window.clearInterval(intervalId);
-      }
-    }, 200);
-    const timeoutId = window.setTimeout(() => {
-      window.clearInterval(intervalId);
-    }, 8000);
-
-    return () => {
-      window.clearInterval(intervalId);
-      window.clearTimeout(timeoutId);
-    };
-  }, [gaId, shouldLoad, pathname]);
+    window.gtag("config", gaId, { page_path: pagePathFrom(pathname) });
+  }, [gaId, shouldLoad, gtagReady, pathname]);
 
   if (!gaId || !shouldLoad) {
     return null;
@@ -97,16 +80,16 @@ export default function DeferredGoogleAnalytics({ gaId }) {
 
   return (
     <>
+      <Script id="ga-stub" strategy="lazyOnload">{`
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function gtag(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+      `}</Script>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
         strategy="lazyOnload"
+        onLoad={() => setGtagReady(true)}
       />
-      <Script id="ga-init" strategy="lazyOnload">{`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-      `}</Script>
     </>
   );
 }
