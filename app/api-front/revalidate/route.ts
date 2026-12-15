@@ -22,6 +22,7 @@ type RevalidateBody = {
 export async function POST(request: Request) {
   const secret = request.headers.get("x-revalidate-secret");
   if (!process.env.REVALIDATE_SECRET || secret !== process.env.REVALIDATE_SECRET) {
+    console.error("unauthorized revalidate request - " + secret + " - " + process.env.REVALIDATE_SECRET);
     return NextResponse.json({ ok: false, reason: "unauthorized" }, { status: 401 });
   }
 
