@@ -27,7 +27,7 @@
     "date-fns": "^4.4.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
-    "html-react-parser": "^6.1.10",
+    "html-react-parser": "^6.1.12",
     "next": "16.5.1",
     "postcss": "^8.5.34",
     "postcss-cli": "^12.0.0",
