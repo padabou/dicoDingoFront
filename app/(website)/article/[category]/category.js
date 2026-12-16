@@ -5,6 +5,7 @@ import AdBanner from "@/components/AdBanner";
 import { AD_SLOTS, IN_FEED_ENABLED } from "@/lib/adsense";
 import React from "react";
 import ReactHtmlParser from "html-react-parser";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 export default function Category({ type, category }) {
@@ -12,9 +13,25 @@ export default function Category({ type, category }) {
     if (!type.slug) {
         notFound();
     }
+
+  const headerSrc = type?.banner || type?.picture;
+  const headerAlt = type?.pictureAlt || type?.title || type?.name || "Catégorie";
+
   return (
     <>
         <Container>
+        {headerSrc ? (
+          <div className="relative z-0 mx-auto mb-6 aspect-video max-w-4xl overflow-hidden lg:rounded-lg">
+            <Image
+              src={headerSrc}
+              alt={headerAlt}
+              loading="eager"
+              fill
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
         <h1 className="text-brand-primary mt-2  text-3xl font-semibold tracking-tight text-custom-blue dark:text-white lg:text-4xl lg:leading-snug">
             {type?.title}
         </h1>
