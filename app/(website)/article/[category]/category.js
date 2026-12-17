@@ -36,8 +36,8 @@ export default function Category({ type, category }) {
             {type?.title}
         </h1>
         {type?.intro && (
-            <div className={'mt-5 text-custom-grey'}>
-                {type.intro && ReactHtmlParser(type.intro)}
+            <div className="article-body article-intro mt-5">
+                {ReactHtmlParser(type.intro)}
             </div>
         )}
         </Container>

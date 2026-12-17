@@ -106,8 +106,31 @@
         @apply w-full max-w-none font-serif text-lg leading-7 text-custom-grey;
     }
 
-    .article-body a {
-        @apply text-custom-blue underline-offset-2 hover:underline;
+    /*
+     * In-body / category-intro links must stay obvious even when CMS wraps
+     * anchors in <strong> (race names). Always blue + underline at rest.
+     */
+    .article-body a,
+    .article-intro a {
+        @apply font-medium text-custom-blue underline decoration-custom-blue/55 underline-offset-[0.18em]
+            hover:decoration-custom-blue hover:text-custom-blue
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue focus-visible:ring-offset-2;
+    }
+
+    .article-body a strong,
+    .article-body strong a,
+    .article-body a b,
+    .article-body b a,
+    .article-intro a strong,
+    .article-intro strong a,
+    .article-intro a b,
+    .article-intro b a {
+        @apply font-semibold text-custom-blue underline decoration-custom-blue/55;
+    }
+
+    .dark .article-body a,
+    .dark .article-intro a {
+        @apply text-custom-clear-blue decoration-custom-clear-blue/60 hover:decoration-custom-clear-blue;
     }
 
     .article-body h2 {
