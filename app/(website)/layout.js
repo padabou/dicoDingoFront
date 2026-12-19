@@ -3,6 +3,7 @@ import Navbar from "@/components/navbar";
 import Searchbar from "@/components/searchbar";
 import DeferredGoogleAnalytics from "@/components/DeferredGoogleAnalytics";
 import { getAllTypes } from "@/lib/type/client";
+import { isPublicGlossaryAvailable } from "@/lib/glossary/client";
 
 async function sharedMetaData() {
   return {
@@ -59,6 +60,7 @@ const organizationJsonLd = {
 export default async function Layout({ children, params }) {
   const types = await getAllTypes();
   const googleAnalyticsId = process.env.GOOGLE_ANALYTICS_ID;
+  const showGlossary = await isPublicGlossaryAvailable();
   return (
     <>
       <script
@@ -70,12 +72,12 @@ export default async function Layout({ children, params }) {
       {googleAnalyticsId ? (
         <DeferredGoogleAnalytics gaId={googleAnalyticsId} />
       ) : null}
-      <Navbar types={types} />
+      <Navbar types={types} showGlossary={showGlossary} />
       <Searchbar />
 
       <div>{children}</div>
 
-      <Footer types={types} />
+      <Footer types={types} showGlossary={showGlossary} />
     </>
   );
 }

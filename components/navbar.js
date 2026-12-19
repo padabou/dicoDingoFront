@@ -7,8 +7,8 @@ import cx from "clsx";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 import { buildNavbarMenus } from "@/lib/navLinks";
 
-export default function Navbar({ types }) {
-  const { leftmenu, rightmenu } = buildNavbarMenus(types);
+export default function Navbar({ types, showGlossary = false }) {
+  const { leftmenu, rightmenu } = buildNavbarMenus(types, { showGlossary });
   const mobilemenu = [...leftmenu, ...rightmenu];
 
   return (

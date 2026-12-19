@@ -1,31 +1,29 @@
 import CategoryPage from "./category";
-import {setBreadcrumb} from "@/components/serverContext";
+import { setBreadcrumb } from "@/components/serverContext";
 import Breadcrumb from "@/components/breadcrumb";
-import {getTypeWithArticle} from "@/lib/type/client";
-import ReactHtmlParser from "html-react-parser";
+import { getTypeWithArticle } from "@/lib/type/client";
+import { categoryPageMetadata, resolveCategoryQuery } from "@/lib/categoryList";
 
 export async function generateMetadata({ params }) {
   const { category } = await params;
   const type = await getTypeWithArticle(category.toUpperCase().replace("-", "_"));
-  return {
-    title: type?.metaTitle,
-    description: type?.metaDescription,
-    alternates: {
-      canonical: '/article/' + category
-    },
-  };
+  return categoryPageMetadata(category, type);
 }
-
 
 export default async function CategoryIndex({ params, searchParams }) {
   const { category } = await params;
-  const { page } = await searchParams;
-  const type = await getTypeWithArticle(category.toUpperCase().replace("-", "_"), page);
+  const query = await searchParams;
+  const view = resolveCategoryQuery({ lettre: query?.lettre, page: query?.page });
+  const type = await getTypeWithArticle(
+    category.toUpperCase().replace("-", "_"),
+    view.page,
+    view.letter
+  );
 
   const jsonLd = [{
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement' : [
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
@@ -48,17 +46,16 @@ export default async function CategoryIndex({ params, searchParams }) {
   }];
   setBreadcrumb(jsonLd[0].itemListElement);
   return (
-      <section>
-      {/* Add JSON-LD to your page */}
+    <section>
       <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")
-          }}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+        }}
       />
-        <Breadcrumb />
+      <Breadcrumb />
 
-        <CategoryPage type={type} category={category}/>
+      <CategoryPage type={type} category={category} letter={view.letter} />
     </section>
   );
 }

@@ -1,8 +1,8 @@
 import ThemeSwitch from "@/components/themeSwitch";
 import { buildExploreLinks } from "@/lib/navLinks";
 
-export default function Footer({ types, copyright }) {
-  const exploreLinks = buildExploreLinks(types);
+export default function Footer({ types, copyright, showGlossary = false }) {
+  const exploreLinks = buildExploreLinks(types, { showGlossary });
 
   return (
       <>

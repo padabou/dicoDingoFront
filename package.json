@@ -11,7 +11,8 @@
     "build": "next build --turbo",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/alias-register.mjs --test tests/*.test.js"
   },
 
   "dependencies": {
