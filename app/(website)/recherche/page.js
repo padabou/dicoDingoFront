@@ -1,5 +1,7 @@
 import SearchPage from "./home";
-import {getAllArticlesByType} from "@/lib/article/client";
+import { getAllArticlesByType } from "@/lib/article/client";
+import { getPublicGlossary } from "@/lib/glossary/client";
+import { matchGlossaryEntries } from "@/lib/glossary/rules";
 
 export async function generateMetadata({ searchParams }) {
   const { search } = await searchParams;
@@ -14,13 +16,25 @@ export async function generateMetadata({ searchParams }) {
   };
 }
 
-export default async function searchResultPage({searchParams}) {
+async function glossaryHitsFor(search) {
+  const query = search?.trim();
+  if (!query) return [];
+  try {
+    const glossary = await getPublicGlossary();
+    return matchGlossaryEntries(glossary?.entries, query);
+  } catch (error) {
+    console.log(error);
+    return [];
+  }
+}
+
+export default async function searchResultPage({ searchParams }) {
   const { search } = await searchParams;
-  const articles =
-      search
-          ? await getAllArticlesByType(search, null, true)
-          : [];
-  return <SearchPage articles={articles} search={search}/>;
+  const [articles, glossaryHits] = await Promise.all([
+    search ? getAllArticlesByType(search, null, true) : Promise.resolve([]),
+    glossaryHitsFor(search)
+  ]);
+  return <SearchPage articles={articles} glossaryHits={glossaryHits} search={search} />;
 }
 
 /** Short ISR for search results (queries vary; keep Data Cache light). */

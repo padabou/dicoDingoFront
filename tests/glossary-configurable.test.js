@@ -112,6 +112,12 @@ describe("configurable glossary front", () => {
     ]);
     assert.equal(hiddenLabels.includes("Glossaire"), false);
     assert.equal(shownPaths.includes("/glossaire"), true);
+    assert.equal(
+      shown.leftmenu.some((item) => item.label === "Glossaire" && item.href === "/glossaire" && !item.children),
+      true
+    );
+    const apprendre = shown.leftmenu.find((item) => item.label === "Apprendre");
+    assert.equal((apprendre?.children || []).some((child) => child.path === "/glossaire"), false);
     const footerHidden = buildExploreLinks([], { showGlossary: false }).map((link) => link.path);
     const footerShown = buildExploreLinks([], { showGlossary: true });
     assert.equal(footerHidden.includes("/glossaire"), false);
