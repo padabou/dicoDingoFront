@@ -19,9 +19,34 @@ import {
 } from "@/lib/search/suggestions";
 
 const LISTBOX_ID = "default-search-listbox";
+const COMPACT_QUERY = "(max-width: 639px)";
+const PLACEHOLDER = "Rechercher une race, une discipline, du matériel…";
+const PLACEHOLDER_COMPACT = "Chercher…";
 
 function optionId(index) {
   return `default-search-option-${index}`;
+}
+
+function subscribeCompact(callback) {
+  const media = window.matchMedia(COMPACT_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function compactSnapshot() {
+  return window.matchMedia(COMPACT_QUERY).matches;
+}
+
+function compactServerSnapshot() {
+  return false;
+}
+
+function optionClass(active) {
+  return `min-h-12 cursor-pointer border-l-4 px-4 py-2 text-sm ${
+    active
+      ? "border-l-custom-blue bg-custom-clear-blue dark:border-l-custom-clear-blue dark:bg-gray-800"
+      : "border-l-transparent hover:bg-custom-clear-blue active:bg-custom-clear-blue dark:hover:bg-gray-800 dark:active:bg-gray-800"
+  }`;
 }
 
 export default function Searchbar() {
@@ -33,9 +58,11 @@ export default function Searchbar() {
   const [status, setStatus] = React.useState("idle");
   const latestRequest = React.useRef(0);
   const router = useRouter();
+  const compactSearch = React.useSyncExternalStore(subscribeCompact, compactSnapshot, compactServerSnapshot);
 
   const optionCount = suggestionOptionCount(suggestions, more);
-  const listVisible = open && shouldRequestSuggestions(search) && status === "ready";
+  const listVisible =
+    open && shouldRequestSuggestions(search) && (status === "ready" || status === "loading");
 
   const goTo = (href) => {
     if (!href) return;
@@ -139,8 +166,8 @@ export default function Searchbar() {
     const value = event.target.value;
     setSearch(value);
     setActiveIndex(-1);
-    setOpen(false);
     if (!shouldRequestSuggestions(value)) {
+      setOpen(false);
       setSuggestions([]);
       setMore(false);
       setStatus("idle");
@@ -183,8 +210,9 @@ export default function Searchbar() {
           aria-controls={listVisible ? LISTBOX_ID : undefined}
           aria-activedescendant={listVisible && activeIndex >= 0 ? optionId(activeIndex) : undefined}
           autoComplete="off"
-          className="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          placeholder="Rechercher une race, une discipline, du matériel…"
+          suppressHydrationWarning
+          className="block w-full py-4 ps-10 pe-32 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder={compactSearch ? PLACEHOLDER_COMPACT : PLACEHOLDER}
           required
         />
         <button
@@ -194,52 +222,48 @@ export default function Searchbar() {
           Rechercher
         </button>
         {listVisible ? (
-          <ul
+          <div
             id={LISTBOX_ID}
             role="listbox"
-            className="absolute z-20 mt-1 max-h-80 w-full overflow-auto rounded-lg border border-gray-300 bg-white py-1 text-custom-grey shadow-lg dark:border-gray-600 dark:bg-black dark:text-white">
-            {suggestions.length === 0 ? (
-              <li role="status" className="px-4 py-3 text-sm text-custom-grey dark:text-white">
-                {SUGGESTION_EMPTY_LABEL}
-              </li>
-            ) : (
-              suggestions.map((suggestion, index) => {
-                const active = index === activeIndex;
-                return (
-                  <li
-                    key={suggestion.href}
-                    id={optionId(index)}
-                    role="option"
-                    aria-selected={active}
-                    className={`cursor-pointer border-l-4 px-4 py-2 text-sm ${
-                      active
-                        ? "border-custom-blue bg-custom-clear-blue font-medium dark:border-custom-clear-blue dark:bg-gray-800"
-                        : "border-transparent"
-                    }`}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => goTo(suggestion.href)}>
-                    <span className="block text-custom-grey dark:text-white">{suggestion.title}</span>
-                    <span className="block text-custom-grey dark:text-white">{suggestion.typeLabel}</span>
-                  </li>
-                );
-              })
-            )}
+            className="absolute z-20 mt-1 w-full overflow-hidden rounded-lg border border-gray-300 bg-white text-custom-grey shadow-lg dark:border-gray-600 dark:bg-black dark:text-white">
+            <ul className="max-h-80 list-none overflow-auto py-1">
+              {suggestions.length === 0 ? (
+                <li role="status" className="px-4 py-3 text-sm text-custom-grey dark:text-white">
+                  {SUGGESTION_EMPTY_LABEL}
+                </li>
+              ) : (
+                suggestions.map((suggestion, index) => {
+                  const active = index === activeIndex;
+                  return (
+                    <li
+                      key={suggestion.href}
+                      id={optionId(index)}
+                      role="option"
+                      aria-selected={active}
+                      className={optionClass(active)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => goTo(suggestion.href)}>
+                      <span className="block font-medium text-custom-grey dark:text-white">{suggestion.title}</span>
+                      <span className="block text-xs text-gray-600 dark:text-gray-300">{suggestion.typeLabel}</span>
+                    </li>
+                  );
+                })
+              )}
+            </ul>
             {more && suggestions.length > 0 ? (
-              <li
+              <div
                 id={optionId(suggestions.length)}
                 role="option"
                 aria-selected={activeIndex === suggestions.length}
-                className={`cursor-pointer border-l-4 px-4 py-2 text-sm font-medium ${
+                className={`flex min-h-11 items-center border-t border-t-gray-300 font-medium dark:border-t-gray-600 ${optionClass(
                   activeIndex === suggestions.length
-                    ? "border-custom-blue bg-custom-clear-blue dark:border-custom-clear-blue dark:bg-gray-800"
-                    : "border-transparent"
-                }`}
+                )}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => openFullSearch()}>
-                <span className="text-custom-grey dark:text-white">{SUGGESTION_MORE_LABEL}</span>
-              </li>
+                <span className="text-custom-blue dark:text-custom-clear-blue">{SUGGESTION_MORE_LABEL}</span>
+              </div>
             ) : null}
-          </ul>
+          </div>
         ) : null}
       </div>
     </ContainerHeader>

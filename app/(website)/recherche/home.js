@@ -25,13 +25,9 @@ export default function SearchPage({ articles, glossaryHits = [], search }) {
 
         {hits.length > 0 ? (
           <section className="mt-10" aria-labelledby="glossary-results-title">
-            <h2 id="glossary-results-title" className="text-2xl font-semibold text-custom-blue dark:text-white">
-              Glossaire
-            </h2>
             <ul className="mt-4 list-none space-y-6 p-0">
               {hits.map((entry) => (
                 <li key={entry.id}>
-                  <p className="text-sm font-medium text-custom-grey dark:text-white">Glossaire</p>
                   <h3 className="mt-1 text-xl font-semibold">
                     <Link
                       href={`/glossaire#${entry.id}`}
