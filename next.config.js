@@ -40,6 +40,18 @@ const nextConfig = {
   env: {
     BASE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
+
+  async rewrites() {
+    const api = process.env.NEXT_API_URL;
+    if (!api) return [];
+    const base = api.replace(/\/$/, "");
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${base}/:path*`,
+      },
+    ];
+  },
 };
 
 export default withSentryConfig(nextConfig, {
